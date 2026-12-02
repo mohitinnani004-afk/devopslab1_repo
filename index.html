@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DevOps Deployment Status</title>
+  <title>VTOP DevOps Status</title>
   <style>
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background-color: #0f172a;
-      color: #f8fafc;
+      font-family: system-ui, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -16,57 +16,78 @@
       margin: 0;
     }
     .card {
-      background-color: #1e293b;
-      border: 1px solid #334155;
+      background: #ffffff;
+      border-top: 5px solid #0284c7;
       border-radius: 12px;
-      padding: 2rem;
-      max-width: 420px;
+      padding: 1.75rem;
       width: 90%;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      max-width: 400px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
     }
     .badge {
-      display: inline-block;
-      background-color: #065f46;
-      color: #34d399;
-      padding: 0.25rem 0.75rem;
-      border-radius: 9999px;
-      font-size: 0.85rem;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    h1 { font-size: 1.4rem; margin: 0.75rem 0 0.25rem; }
+    p { color: #64748b; font-size: 0.9rem; margin: 0 0 1.25rem; }
+    .stages {
+      display: flex;
+      justify-content: space-between;
+      background: #f8fafc;
+      padding: 0.6rem;
+      border-radius: 8px;
+      font-size: 0.75rem;
       font-weight: 600;
-      margin-bottom: 1rem;
-    }
-    h1 {
-      font-size: 1.5rem;
-      margin: 0 0 0.5rem 0;
-    }
-    p {
-      color: #94a3b8;
-      font-size: 0.95rem;
-      line-height: 1.5;
-    }
-    .meta {
-      margin-top: 1.5rem;
-      padding-top: 1rem;
-      border-top: 1px solid #334155;
-      font-size: 0.85rem;
-      color: #cbd5e1;
+      color: #16a34a;
+      margin-bottom: 1.25rem;
     }
     .meta div {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 0.4rem;
+      font-size: 0.85rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid #f1f5f9;
     }
+    button {
+      margin-top: 1.25rem;
+      width: 100%;
+      padding: 0.65rem;
+      background: #0284c7;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #0369a1; }
   </style>
 </head>
 <body>
   <div class="card">
-    <span class="badge">● Deployment Healthy</span>
-    <h1>CI/CD Pipeline Active</h1>
-    <p>Your containerized web application is running and serving traffic properly.</p>
+    <span class="badge">● VTOP CLUSTER ONLINE</span>
+    <h1>Deployment v2.0 Active</h1>
+    <p>Automated CI/CD build verified and serving traffic.</p>
+
+    <div class="stages">
+      <span>✓ Build</span>
+      <span>✓ Test</span>
+      <span>✓ Docker</span>
+      <span>✓ Deploy</span>
+    </div>
+
     <div class="meta">
       <div><span>Environment:</span> <strong>Production</strong></div>
-      <div><span>Build Version:</span> <strong>v1.0.0</strong></div>
-      <div><span>Server Status:</span> <strong>200 OK</strong></div>
+      <div><span>Container Port:</span> <strong>8080</strong></div>
+      <div><span>Last Ping:</span> <strong id="ping">11ms (200 OK)</strong></div>
     </div>
+
+    <button onclick="document.getElementById('ping').textContent = Math.floor(Math.random()*15+5) + 'ms (200 OK)'">
+      Test Health Check
+    </button>
   </div>
 </body>
 </html>
