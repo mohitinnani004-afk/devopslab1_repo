@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevOps Deployment Status</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 420px;
+      width: 90%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+    .badge {
+      display: inline-block;
+      background-color: #065f46;
+      color: #34d399;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin: 0 0 0.5rem 0;
+    }
+    p {
+      color: #94a3b8;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .meta {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #334155;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+    .meta div {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">● Deployment Healthy</span>
+    <h1>CI/CD Pipeline Active</h1>
+    <p>Your containerized web application is running and serving traffic properly.</p>
+    <div class="meta">
+      <div><span>Environment:</span> <strong>Production</strong></div>
+      <div><span>Build Version:</span> <strong>v1.0.0</strong></div>
+      <div><span>Server Status:</span> <strong>200 OK</strong></div>
+    </div>
+  </div>
+</body>
+</html>
