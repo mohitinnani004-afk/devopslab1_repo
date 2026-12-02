@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VTOP DevOps Status</title>
+  <title>VTOP DevOps Status - v2.1</title>
   <style>
     body {
       font-family: system-ui, sans-serif;
-      background: #f1f5f9;
+      background: #f0fdf4;
       color: #0f172a;
       display: flex;
       justify-content: center;
@@ -17,7 +17,7 @@
     }
     .card {
       background: #ffffff;
-      border-top: 5px solid #0284c7;
+      border-top: 5px solid #059669;
       border-radius: 12px;
       padding: 1.75rem;
       width: 90%;
@@ -25,8 +25,8 @@
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
     }
     .badge {
-      background: #e0f2fe;
-      color: #0369a1;
+      background: #d1fae5;
+      color: #047857;
       padding: 0.25rem 0.7rem;
       border-radius: 20px;
       font-size: 0.8rem;
@@ -42,7 +42,7 @@
       border-radius: 8px;
       font-size: 0.75rem;
       font-weight: 600;
-      color: #16a34a;
+      color: #059669;
       margin-bottom: 1.25rem;
     }
     .meta div {
@@ -56,21 +56,21 @@
       margin-top: 1.25rem;
       width: 100%;
       padding: 0.65rem;
-      background: #0284c7;
+      background: #059669;
       color: white;
       border: none;
       border-radius: 8px;
       font-weight: 600;
       cursor: pointer;
     }
-    button:hover { background: #0369a1; }
+    button:hover { background: #047857; }
   </style>
 </head>
 <body>
   <div class="card">
-    <span class="badge">● VTOP CLUSTER ONLINE</span>
-    <h1>Deployment v2.0 Active</h1>
-    <p>Automated CI/CD build verified and serving traffic.</p>
+    <span class="badge">● VTOP STAGING ONLINE</span>
+    <h1>Deployment v2.1 Active</h1>
+    <p>Latest commit built and deployed via CI/CD pipeline.</p>
 
     <div class="stages">
       <span>✓ Build</span>
@@ -80,13 +80,13 @@
     </div>
 
     <div class="meta">
-      <div><span>Environment:</span> <strong>Production</strong></div>
-      <div><span>Container Port:</span> <strong>8080</strong></div>
-      <div><span>Last Ping:</span> <strong id="ping">11ms (200 OK)</strong></div>
+      <div><span>Environment:</span> <strong>Staging</strong></div>
+      <div><span>Container Port:</span> <strong>3000</strong></div>
+      <div><span>Last Ping:</span> <strong id="ping">9ms (200 OK)</strong></div>
     </div>
 
     <button onclick="document.getElementById('ping').textContent = Math.floor(Math.random()*15+5) + 'ms (200 OK)'">
-      Test Health Check
+      Ping Server
     </button>
   </div>
 </body>
